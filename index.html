@@ -22,8 +22,15 @@ window.KK_DATA = {
   },
   contacts: {
     manager: "https://t.me/your_manager",     // кому пишут заявки
-    channel: "https://t.me/your_channel"      // ваш канал
+    channel: "https://t.me/marketinggtest"    // ваш канал
   },
+
+  /* ---------- Подписка на канал для «Кейсов» и «Полезного» ---------- */
+  gate: {
+    apiUrl: "https://subcheck.mavrickwork.workers.dev",  // пусто "" — проверка выключена
+    title: "Доступ для подписчиков",
+    text: "Кейсы, калькулятор и гайды открыты подписчикам нашего канала. Подпишитесь и вернитесь в приложение."
+  },                     // ссылка на канал берётся из contacts.channel
 
   /* ---------- Вкладка «Главная» ---------- */
   hero: {
@@ -69,7 +76,7 @@ window.KK_DATA = {
       task: "Набрать аудиторию в канал перед запуском потока, удержать цену подписчика ниже 60 ₽.",
       solution: "Собрали 300+ каналов-доноров по тематикам «образование» и «релокация», протестировали 14 креативов, оставили 3 лучших. Отдельные кампании под поиск.",
       result: "Цена подписчика 41 ₽, отписки через 7 дней — 9%. Запуск потока окупился в 3,2 раза.",
-      url: "https://t.me/your_channel/1"
+      url: ""
     },
     {
       demo: true,
@@ -83,7 +90,7 @@ window.KK_DATA = {
       task: "Клиент уже крутил Telegram Ads сам, но цена подписчика выросла до 120 ₽.",
       solution: "Пересобрали таргетинги: убрали широкие тематики, добавили узкие каналы. Переписали офферы с «подпишись» на конкретную пользу.",
       result: "Цена подписчика 63 ₽ при росте бюджета в 2 раза.",
-      url: "https://t.me/your_channel/2"
+      url: ""
     },
     {
       demo: true,
@@ -97,7 +104,7 @@ window.KK_DATA = {
       task: "Получать заявки на подбор образа, а не просто подписчиков.",
       solution: "Вели трафик в бота с квизом, промокод на первый заказ. Тест таргетинга по каналам о стиле и шопинге.",
       result: "1 870 заявок за 6 недель, конверсия в покупку 18%.",
-      url: "https://t.me/your_channel/3"
+      url: ""
     },
     {
       demo: true,
@@ -111,7 +118,7 @@ window.KK_DATA = {
       task: "Канал с 300 подписчиками, нужна живая аудитория под консультации.",
       solution: "Упаковали канал (описание, закреп, 15 постов), запустили по каналам о психологии и отношениях.",
       result: "8 000 подписчиков, 46 заявок на консультации в первый месяц.",
-      url: "https://t.me/your_channel/4"
+      url: ""
     }
   ],
 
@@ -347,6 +354,7 @@ window.KK_DATA = {
   <section class="view on" id="v-home"></section>
   <section class="view" id="v-cases"></section>
   <section class="view" id="v-tips"></section>
+  <section class="view" id="v-gate"></section>
   <footer id="foot"></footer>
 </div>
 
@@ -514,9 +522,48 @@ window.KK_DATA = {
 
   document.getElementById('foot').textContent = D.brand.footer;
 
+  /* ---------- Проверка подписки ---------- */
+  var subscribed = false, checking = false, curTab = 'home';
+  function locked(tab){ return !!D.gate.apiUrl && !subscribed && tab !== 'home'; }
+
+  function renderGate(state){
+    var msg = {
+      checking: 'Проверяем подписку…',
+      no:       'Подписка пока не найдена.',
+      error:    'Не удалось проверить. Попробуйте ещё раз.',
+      browser:  'Откройте приложение в Telegram, чтобы проверить подписку.',
+      auth:     'Сессия устарела. Закройте приложение и откройте заново.'
+    }[state] || '';
+    document.getElementById('v-gate').innerHTML =
+      '<div class="cta"><h3>'+esc(D.gate.title)+'</h3><p>'+esc(D.gate.text)+'</p>'+
+      link(D.contacts.channel, 'btn', 'Подписаться на канал')+
+      '<button class="btn ghost" id="recheck" style="margin-top:8px"'+(state==='checking'?' disabled':'')+'>Я подписался — проверить</button></div>'+
+      '<p class="note" style="text-align:center">'+msg+'</p>';
+  }
+
+  function check(){
+    var initData = tg && tg.initData;
+    if (!initData) { renderGate('browser'); return; }
+    if (checking) return;
+    checking = true; renderGate('checking');
+    var ctl = new AbortController(), timer = setTimeout(function(){ ctl.abort(); }, 8000);
+    fetch(D.gate.apiUrl, { method: 'POST', body: initData, signal: ctl.signal })
+      .then(function(r){ if (r.status === 401) return { auth: true }; if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(res){
+        if (res.subscribed === true) { subscribed = true; if (curTab !== 'home') go(curTab); }
+        else renderGate(res.auth ? 'auth' : 'no');
+      })
+      .catch(function(){ renderGate('error'); })
+      .then(function(){ clearTimeout(timer); checking = false; });
+  }
+  document.getElementById('v-gate').addEventListener('click', function(e){ if (e.target.id === 'recheck') check(); });
+
   /* ---------- Вкладки ---------- */
   function go(tab){
-    document.querySelectorAll('.view').forEach(function(v){ v.classList.toggle('on', v.id === 'v-'+tab); });
+    curTab = tab;
+    var view = locked(tab) ? 'gate' : tab;
+    if (view === 'gate') check();
+    document.querySelectorAll('.view').forEach(function(v){ v.classList.toggle('on', v.id === 'v-'+view); });
     document.querySelectorAll('.tab').forEach(function(t){ t.classList.toggle('on', t.getAttribute('data-tab') === tab); });
     window.scrollTo(0, 0);
     haptic();
