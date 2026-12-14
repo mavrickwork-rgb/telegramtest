@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cut">
+<title>Telegram Ads — агентство</title>
+<!-- Скрипт Телеграма лежит рядом, локально (telegram.org в РФ может не грузиться) -->
+<script src="telegram-web-app.js"></script>
+
+<script>
+/* =====================================================================
+   МЕНЯЕТЕ ТОЛЬКО ЭТОТ БЛОК. Все тексты, цифры и ссылки — здесь.
+   Ссылки на посты: правый клик по посту → «Копировать ссылку».
+   Кейсы с demo: true показывают плашку «пример» — замените на свои
+   реальные данные и поставьте demo: false (или удалите строку).
+   ===================================================================== */
+window.KK_DATA = {
+  brand: {
+    name: "TG ADS LAB",                       // название агентства
+    footer: "TG ADS LAB · агентство Telegram Ads",
+    currency: "₽"
+  },
+  contacts: {
+    manager: "https://t.me/your_manager",     // кому пишут заявки
+    channel: "https://t.me/your_channel"      // ваш канал
+  },
+
+  /* ---------- Вкладка «Главная» ---------- */
+  hero: {
+    kicker: "АГЕНТСТВО TELEGRAM ADS",
+    title: ["Подписчики и лиды", "из официальной рекламы Telegram"],
+    text: "Запускаем и ведём Telegram Ads под ключ: стратегия, креативы, закупка, аналитика. Считаем не показы, а стоимость подписчика и заявки."
+  },
+  stats: [
+    { value: "150+", label: "кампаний запущено" },
+    { value: "40+",  label: "ниш в портфолио" },
+    { value: "−35%", label: "к цене подписчика в среднем" }
+  ],
+  services: [
+    { title: "Аудит и стратегия",  text: "Разбираем канал, воронку и конкурентов, считаем прогноз по бюджету." },
+    { title: "Запуск под ключ",     text: "Кабинет, таргетинги по каналам, тематикам и поиску, модерация." },
+    { title: "Креативы",            text: "Тексты на 160 символов и гипотезы для A/B — 10+ вариантов на старт." },
+    { title: "Ведение и отчёты",    text: "Ежедневная оптимизация ставок, отчёт с ценой подписчика и лида." }
+  ],
+  steps: [
+    "Бриф и аудит канала — 1 день",
+    "Стратегия и прогноз — 2 дня",
+    "Тестовый запуск — 7 дней",
+    "Масштабирование на лучших связках"
+  ],
+  cta: {
+    title: "Посчитаем вашу цену подписчика",
+    text: "Пришлите ссылку на канал — за день вернёмся с прогнозом по бюджету и стратегией запуска. Бесплатно.",
+    button: "Оставить заявку",
+    url: "https://t.me/your_manager"
+  },
+
+  /* ---------- Вкладка «Кейсы» ---------- */
+  cases: [
+    {
+      demo: true,
+      niche: "Онлайн-образование",
+      title: "Школа английского: 12 400 подписчиков за месяц",
+      metrics: [
+        { value: "41 ₽", label: "подписчик" },
+        { value: "2,1%", label: "CTR" },
+        { value: "12 400", label: "подписок" }
+      ],
+      task: "Набрать аудиторию в канал перед запуском потока, удержать цену подписчика ниже 60 ₽.",
+      solution: "Собрали 300+ каналов-доноров по тематикам «образование» и «релокация», протестировали 14 креативов, оставили 3 лучших. Отдельные кампании под поиск.",
+      result: "Цена подписчика 41 ₽, отписки через 7 дней — 9%. Запуск потока окупился в 3,2 раза.",
+      url: "https://t.me/your_channel/1"
+    },
+    {
+      demo: true,
+      niche: "Финансы",
+      title: "Инвест-канал: снизили цену подписчика на 48%",
+      metrics: [
+        { value: "−48%", label: "к цене" },
+        { value: "63 ₽", label: "подписчик" },
+        { value: "3 мес", label: "ведение" }
+      ],
+      task: "Клиент уже крутил Telegram Ads сам, но цена подписчика выросла до 120 ₽.",
+      solution: "Пересобрали таргетинги: убрали широкие тематики, добавили узкие каналы. Переписали офферы с «подпишись» на конкретную пользу.",
+      result: "Цена подписчика 63 ₽ при росте бюджета в 2 раза.",
+      url: "https://t.me/your_channel/2"
+    },
+    {
+      demo: true,
+      niche: "E-commerce",
+      title: "Магазин одежды: заявки через бота по 290 ₽",
+      metrics: [
+        { value: "290 ₽", label: "заявка" },
+        { value: "1 870", label: "заявок" },
+        { value: "ROMI 210%", label: "окупаемость" }
+      ],
+      task: "Получать заявки на подбор образа, а не просто подписчиков.",
+      solution: "Вели трафик в бота с квизом, промокод на первый заказ. Тест таргетинга по каналам о стиле и шопинге.",
+      result: "1 870 заявок за 6 недель, конверсия в покупку 18%.",
+      url: "https://t.me/your_channel/3"
+    },
+    {
+      demo: true,
+      niche: "Эксперт / блогер",
+      title: "Психолог: канал с нуля до 8 000 за 5 недель",
+      metrics: [
+        { value: "37 ₽", label: "подписчик" },
+        { value: "8 000", label: "подписок" },
+        { value: "5 нед", label: "срок" }
+      ],
+      task: "Канал с 300 подписчиками, нужна живая аудитория под консультации.",
+      solution: "Упаковали канал (описание, закреп, 15 постов), запустили по каналам о психологии и отношениях.",
+      result: "8 000 подписчиков, 46 заявок на консультации в первый месяц.",
+      url: "https://t.me/your_channel/4"
+    }
+  ],
+
+  /* ---------- Вкладка «Полезное» ---------- */
+  calculator: {
+    title: "Калькулятор кампании",
+    text: "Подвигайте ползунки — увидите прогноз по показам, кликам и цене подписчика.",
+    budget: 100000, cpm: 300, ctr: 1.5, cr: 25
+  },
+  articles: [
+    {
+      tag: "База",
+      title: "Как устроен Telegram Ads",
+      text: [
+        "Это официальная реклама Telegram: короткие объявления показываются в публичных каналах от 1000 подписчиков, а также в ботах и в поиске.",
+        "Оплата — за 1000 показов (CPM). Ставку задаёте вы, показы распределяет аукцион: чем выше CPM, тем чаще объявление выигрывает.",
+        "Объявление ведёт в канал, бота, пост или на сайт. Главная метрика для канала — не клики, а цена подписчика и его удержание."
+      ],
+      url: ""
+    },
+    {
+      tag: "Креатив",
+      title: "Объявление на 160 символов: формула",
+      text: [
+        "1. Хук на боль или выгоду в первых 5–7 словах.",
+        "2. Конкретика: цифра, срок, результат.",
+        "3. Что человек получит в канале прямо сейчас.",
+        "4. Призыв: «Подписывайтесь», «Забирайте гайд в закрепе».",
+        "Пишите 8–10 вариантов на старт: разница между лучшим и худшим креативом бывает в 3–5 раз."
+      ],
+      url: ""
+    },
+    {
+      tag: "Таргетинг",
+      title: "Какие таргетинги работают лучше",
+      text: [
+        "По каналам — самый точный: выбираете конкретные каналы, где сидит ваша аудитория. Собирайте списки по 50–300 каналов.",
+        "По тематикам — дешевле и шире, хорош для масштабирования после теста.",
+        "По поиску — показы по запросам в поиске Telegram, горячая аудитория.",
+        "Разделяйте таргетинги по разным объявлениям, иначе не поймёте, что сработало."
+      ],
+      url: ""
+    },
+    {
+      tag: "Подготовка",
+      title: "Чек-лист канала перед запуском",
+      text: [
+        "✓ Понятное название и аватар — человек решает за 2 секунды.",
+        "✓ Описание: о чём канал и почему стоит подписаться.",
+        "✓ Закреп с пользой: гайд, подборка, навигация.",
+        "✓ Минимум 10–15 постов, последний — не старше 1–2 дней.",
+        "✓ Контент-план на время рекламы: новый подписчик должен увидеть активность."
+      ],
+      url: ""
+    },
+    {
+      tag: "Метрики",
+      title: "Словарь метрик",
+      text: [
+        "CPM — цена 1000 показов.",
+        "CTR — доля кликов от показов. Норма для Telegram Ads — от 1%.",
+        "CPC — цена клика = CPM ÷ (CTR × 1000).",
+        "CR — конверсия из клика в подписку. Хороший канал — 20–40%.",
+        "CPF / цена подписчика — бюджет ÷ число подписок.",
+        "Удержание — сколько подписчиков осталось через 7 и 30 дней."
+      ],
+      url: ""
+    },
+    {
+      tag: "Оптимизация",
+      title: "Почему кампания не откручивается",
+      text: [
+        "Низкий CPM — объявление проигрывает аукцион. Поднимите ставку на 20–30%.",
+        "Слишком узкий таргетинг — мало каналов, мало показов. Расширьте список.",
+        "Модерация — проверьте, что текст не обещает гарантий и соответствует правилам.",
+        "Креатив выгорел — CTR упал в 2 раза? Пора менять текст."
+      ],
+      url: ""
+    }
+  ]
+};
+/* ======================== конец блока данных ======================== */
+</script>
+
+<style>
+  :root{
+    --bg:#0B0D12; --surface:#141822; --surface2:#1B2030; --line:#252B3B;
+    --text:#F2F4F8; --muted:#8C95A8; --accent:#4C8DFF; --accent2:#9CFF3A;
+    --radius:20px;
+    --font:-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --display:"SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.45}
+  body{min-height:100vh;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:560px;margin:0 auto;padding:24px 20px 8px}
+  .view{display:none;animation:fade .25s ease}
+  .view.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* шапка */
+  .kicker{font-size:11px;letter-spacing:.16em;font-weight:700;color:var(--accent);text-transform:uppercase}
+  h1{font-family:var(--display);font-size:32px;line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:12px 0 12px}
+  h1 span{display:block}
+  h1 span:last-child{color:var(--muted)}
+  .lead{color:var(--muted);font-size:15px}
+  h2{font-family:var(--display);font-size:22px;font-weight:800;letter-spacing:-.01em;margin:36px 0 14px}
+  .sub{color:var(--muted);font-size:14px;margin:-6px 0 14px}
+
+  /* цифры */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:24px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 12px}
+  .stat b{display:block;font-family:var(--display);font-size:22px;font-weight:800;color:var(--accent2);letter-spacing:-.02em}
+  .stat small{display:block;color:var(--muted);font-size:12px;line-height:1.3;margin-top:4px}
+
+  /* CTA */
+  .cta{margin-top:24px;padding:22px;border-radius:var(--radius);
+       background:radial-gradient(120% 140% at 100% 0%, rgba(76,141,255,.45), transparent 60%), var(--surface2);
+       border:1px solid rgba(76,141,255,.35)}
+  .cta h3{font-family:var(--display);font-size:20px;font-weight:800;line-height:1.2}
+  .cta p{color:#C9D0DE;font-size:14px;margin:8px 0 18px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px 18px;border-radius:14px;
+       background:var(--accent);color:#fff;font-weight:700;font-size:16px;border:0;cursor:pointer}
+  .btn:active{transform:scale(.98)}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+
+  /* услуги */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .tile{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .tile b{display:block;font-size:15px;margin-bottom:6px}
+  .tile p{color:var(--muted);font-size:13px;line-height:1.4}
+  .steps{list-style:none;counter-reset:s}
+  .steps li{counter-increment:s;display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .steps li:last-child{border-bottom:0}
+  .steps li::before{content:counter(s);flex:0 0 32px;height:32px;border-radius:10px;background:var(--surface2);
+       color:var(--accent);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+
+  /* карточки-ссылки */
+  .card{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);
+        border-radius:16px;padding:16px;margin-bottom:8px;cursor:pointer;width:100%;text-align:left;color:inherit;font:inherit}
+  .card:active{background:var(--surface2)}
+  .num{flex:0 0 auto;font-family:var(--display);font-weight:800;color:var(--accent);font-size:14px;min-width:22px}
+  .card .t{flex:1;min-width:0}
+  .card .t b{display:block;font-size:15px;line-height:1.3}
+  .card .t small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+  .arr{flex:0 0 auto;color:var(--muted);font-size:20px}
+
+  /* фильтр */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin:0 -20px 14px;padding-left:20px;padding-right:20px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);
+        font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+  .chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+
+  /* кейсы */
+  .case{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:10px;
+        cursor:pointer;width:100%;text-align:left;color:inherit;font:inherit;display:block}
+  .case:active{background:var(--surface2)}
+  .case .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .niche{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--accent)}
+  .demo{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#FFB547;border:1px solid rgba(255,181,71,.4);
+        padding:2px 7px;border-radius:6px}
+  .case h3{font-size:17px;line-height:1.3;margin:8px 0 14px}
+  .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .metric{background:var(--bg);border-radius:12px;padding:10px}
+  .metric b{display:block;font-family:var(--display);font-size:16px;font-weight:800;color:var(--accent2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .metric small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+  .more{display:block;margin-top:12px;color:var(--muted);font-size:13px}
+
+  /* статьи */
+  .art{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:8px;overflow:hidden}
+  .art summary{list-style:none;display:flex;align-items:center;gap:12px;padding:16px;cursor:pointer}
+  .art summary::-webkit-details-marker{display:none}
+  .art summary .t{flex:1}
+  .art summary .t b{display:block;font-size:15px}
+  .art summary .t small{display:block;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:3px}
+  .art .plus{color:var(--muted);font-size:22px;transition:transform .2s}
+  .art[open] .plus{transform:rotate(45deg)}
+  .art .body{padding:0 16px 16px;color:#C9D0DE;font-size:14px}
+  .art .body p{margin-bottom:8px}
+  .art .body a{color:var(--accent);font-weight:600}
+
+  /* калькулятор */
+  .calc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .row{margin-bottom:16px}
+  .row label{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:8px}
+  .row label output{color:var(--text);font-weight:700}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;background:var(--line);outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid var(--text);cursor:pointer}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--accent);border:3px solid var(--text);cursor:pointer}
+  .res{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+  .res div{background:var(--bg);border-radius:12px;padding:12px}
+  .res b{display:block;font-family:var(--display);font-size:18px;font-weight:800}
+  .res small{color:var(--muted);font-size:12px}
+  .res .hl{grid-column:1/-1;background:rgba(156,255,58,.08);border:1px solid rgba(156,255,58,.3)}
+  .res .hl b{color:var(--accent2);font-size:26px}
+  .note{color:var(--muted);font-size:12px;margin-top:10px}
+
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:36px 0 8px}
+
+  /* нижнее меню */
+  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(11,13,18,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+        border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+  .tabs .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .tab{background:none;border:0;color:var(--muted);font:inherit;font-size:12px;font-weight:600;padding:8px 4px;border-radius:12px;cursor:pointer;
+       display:flex;flex-direction:column;align-items:center;gap:4px}
+  .tab svg{width:22px;height:22px}
+  .tab.on{color:var(--text);background:var(--surface)}
+
+  /* шторка кейса */
+  .sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;max-height:88vh;overflow:auto;background:var(--surface);
+         border-radius:24px 24px 0 0;border-top:1px solid var(--line);transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);
+         padding:10px 20px calc(24px + env(safe-area-inset-bottom))}
+  .sheet .in{max-width:560px;margin:0 auto}
+  .open .sheet-bg{opacity:1;pointer-events:auto}
+  .open .sheet{transform:none}
+  .x{position:absolute;right:16px;top:14px;width:34px;height:34px;border-radius:50%;border:0;background:var(--surface2);color:var(--muted);font-size:22px;line-height:1;cursor:pointer}
+  .sheet .in{position:relative}
+  .grab{width:40px;height:5px;border-radius:5px;background:var(--line);margin:0 auto 16px}
+  .sheet h3{font-family:var(--display);font-size:22px;font-weight:800;line-height:1.2;margin:8px 0 16px}
+  .blk{margin-top:18px}
+  .blk h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .blk p{font-size:15px;color:#DDE2EC}
+  .sheet .btn{margin-top:22px}
+  .sheet .btn + .btn{margin-top:8px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <section class="view on" id="v-home"></section>
+  <section class="view" id="v-cases"></section>
+  <section class="view" id="v-tips"></section>
+  <footer id="foot"></footer>
+</div>
+
+<nav class="tabs"><div class="in">
+  <button class="tab on" data-tab="home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+    Агентство</button>
+  <button class="tab" data-tab="cases">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 6-6"/></svg>
+    Кейсы</button>
+  <button class="tab" data-tab="tips">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+    Полезное</button>
+</div></nav>
+
+<div id="sheetRoot">
+  <div class="sheet-bg" id="sheetBg"></div>
+  <div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
+</div>
+
+<script>
+(function(){
+  var D = window.KK_DATA;
+  var tg = (window.Telegram && window.Telegram.WebApp) || null;
+
+  /* ---------- Внутри Телеграма? ---------- */
+  var h = location.hash + location.search;
+  var IN_TG = h.indexOf('tgWebApp') !== -1 || !!window.TelegramWebviewProxy ||
+              !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.performAction) ||
+              !!(tg && tg.initData);
+
+  /* Прямая отправка событий, если скрипт Телеграма не загрузился */
+  function postEvent(type, data){
+    data = data || {};
+    try{
+      if (window.TelegramWebviewProxy) { window.TelegramWebviewProxy.postEvent(type, JSON.stringify(data)); return; }
+      if (window.external && 'notify' in window.external) { window.external.notify(JSON.stringify({eventType:type, eventData:data})); return; }
+      window.parent.postMessage(JSON.stringify({eventType:type, eventData:data}), '*');
+    }catch(e){}
+  }
+
+  /* ---------- Запуск ---------- */
+  var BG = '#0B0D12';
+  if (tg) {
+    try { tg.ready(); tg.expand(); } catch(e){}
+    try { tg.setHeaderColor(BG); tg.setBackgroundColor(BG); } catch(e){}
+    try { if (tg.setBottomBarColor) tg.setBottomBarColor(BG); } catch(e){}
+  } else if (IN_TG) {
+    postEvent('web_app_ready'); postEvent('web_app_expand');
+    postEvent('web_app_set_header_color', {color: BG});
+    postEvent('web_app_set_background_color', {color: BG});
+  }
+
+  function haptic(){ try{ tg && tg.HapticFeedback && tg.HapticFeedback.selectionChanged(); }catch(e){} }
+
+  /* ---------- Открытие ссылок ---------- */
+  function openUrl(url){
+    if (!url) return;
+    var isTgLink = url.indexOf('https://t.me/') === 0;
+    if (tg && IN_TG) {
+      if (isTgLink) { tg.close(); tg.openTelegramLink(url); }  // порядок важен: сначала close
+      else { tg.openLink(url); }
+    } else if (IN_TG) {
+      if (isTgLink) { postEvent('web_app_close'); postEvent('web_app_open_tg_link', {path_full: url.replace('https://t.me', '')}); }
+      else { postEvent('web_app_open_link', {url: url}); }
+    } else {
+      window.open(url, '_blank');
+    }
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a[data-url]');
+    if (!a) return;
+    e.preventDefault();
+    haptic();
+    openUrl(a.getAttribute('data-url'));
+  });
+
+  /* ---------- Утилиты ---------- */
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function link(url, cls, inner){
+    return '<a class="'+cls+'" href="'+esc(url)+'" data-url="'+esc(url)+'" target="'+(IN_TG?'_self':'_blank')+'" rel="noopener">'+inner+'</a>';
+  }
+  function fmt(n){ return Math.round(n).toLocaleString('ru-RU'); }
+  var CUR = D.brand.currency || '₽';
+
+  /* ---------- Главная ---------- */
+  var home = '';
+  home += '<div class="kicker">'+esc(D.hero.kicker)+'</div>';
+  home += '<h1>'+D.hero.title.map(function(t){return '<span>'+esc(t)+'</span>';}).join('')+'</h1>';
+  home += '<p class="lead">'+esc(D.hero.text)+'</p>';
+  home += '<div class="stats">'+D.stats.map(function(s){return '<div class="stat"><b>'+esc(s.value)+'</b><small>'+esc(s.label)+'</small></div>';}).join('')+'</div>';
+  home += '<div class="cta"><h3>'+esc(D.cta.title)+'</h3><p>'+esc(D.cta.text)+'</p>'+link(D.cta.url, 'btn', esc(D.cta.button)+' →')+'</div>';
+  home += '<h2>Что делаем</h2><div class="grid2">'+D.services.map(function(s){return '<div class="tile"><b>'+esc(s.title)+'</b><p>'+esc(s.text)+'</p></div>';}).join('')+'</div>';
+  home += '<h2>Как работаем</h2><ol class="steps">'+D.steps.map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ol>';
+  home += '<h2>Ещё</h2>';
+  home += link(D.contacts.channel, 'card', '<span class="num">01</span><span class="t"><b>Наш канал</b><small>Разборы кампаний и новости Telegram Ads</small></span><span class="arr">›</span>');
+  home += '<button class="card" data-go="cases"><span class="num">02</span><span class="t"><b>Кейсы клиентов</b><small>Цифры по нишам: цена подписчика, CTR, заявки</small></span><span class="arr">›</span></button>';
+  home += '<button class="card" data-go="tips"><span class="num">03</span><span class="t"><b>Гайды и калькулятор</b><small>Как запустить Telegram Ads и посчитать бюджет</small></span><span class="arr">›</span></button>';
+  document.getElementById('v-home').innerHTML = home;
+
+  /* ---------- Кейсы ---------- */
+  var niches = ['Все'];
+  D.cases.forEach(function(c){ if (niches.indexOf(c.niche) === -1) niches.push(c.niche); });
+  var curNiche = 'Все';
+  function renderCases(){
+    var out = '<div class="kicker">ПОРТФОЛИО</div><h1><span>Кейсы</span><span>с цифрами</span></h1>';
+    out += '<p class="lead" style="margin-bottom:20px">Нажмите на кейс — откроются задача, решение и результат.</p>';
+    out += '<div class="chips">'+niches.map(function(n){return '<button class="chip'+(n===curNiche?' on':'')+'" data-niche="'+esc(n)+'">'+esc(n)+'</button>';}).join('')+'</div>';
+    D.cases.forEach(function(c, i){
+      if (curNiche !== 'Все' && c.niche !== curNiche) return;
+      out += '<button class="case" data-case="'+i+'"><div class="top"><span class="niche">'+esc(c.niche)+'</span>'+(c.demo?'<span class="demo">пример</span>':'')+'</div>';
+      out += '<h3>'+esc(c.title)+'</h3><div class="metrics">'+c.metrics.map(function(m){return '<div class="metric"><b>'+esc(m.value)+'</b><small>'+esc(m.label)+'</small></div>';}).join('')+'</div>';
+      out += '<span class="more">Подробнее ›</span></button>';
+    });
+    out += '<div class="cta"><h3>Хотите так же?</h3><p>Расскажем, какие цифры реальны в вашей нише.</p>'+link(D.contacts.manager, 'btn', 'Обсудить проект →')+'</div>';
+    document.getElementById('v-cases').innerHTML = out;
+  }
+  renderCases();
+
+  /* ---------- Полезное ---------- */
+  var C = D.calculator;
+  var tips = '<div class="kicker">БАЗА ЗНАНИЙ</div><h1><span>Полезное</span><span>о Telegram Ads</span></h1>';
+  tips += '<p class="lead">Шпаргалки, которые мы даём клиентам перед запуском.</p>';
+  tips += '<h2>'+esc(C.title)+'</h2><p class="sub">'+esc(C.text)+'</p>';
+  tips += '<div class="calc">'+
+    row('budget','Бюджет', 10000, 1000000, 5000, C.budget)+
+    row('cpm','CPM (за 1000 показов)', 50, 2000, 10, C.cpm)+
+    row('ctr','CTR, %', 0.3, 5, 0.1, C.ctr)+
+    row('cr','Клик → подписка, %', 5, 60, 1, C.cr)+
+    '<div class="res"><div class="hl"><b id="r-cpf">—</b><small>цена подписчика</small></div>'+
+    '<div><b id="r-imp">—</b><small>показов</small></div><div><b id="r-clk">—</b><small>кликов</small></div>'+
+    '<div><b id="r-sub">—</b><small>подписчиков</small></div><div><b id="r-cpc">—</b><small>цена клика</small></div></div>'+
+    '<p class="note">Прогноз ориентировочный: реальные CTR и конверсия зависят от ниши, креатива и упаковки канала.</p>'+
+    '</div>';
+  tips += '<h2>Гайды</h2>';
+  D.articles.forEach(function(a){
+    tips += '<details class="art"><summary><span class="t"><small>'+esc(a.tag)+'</small><b>'+esc(a.title)+'</b></span><span class="plus">+</span></summary><div class="body">';
+    tips += a.text.map(function(p){return '<p>'+esc(p)+'</p>';}).join('');
+    if (a.url) tips += link(a.url, '', 'Читать полностью →');
+    tips += '</div></details>';
+  });
+  tips += '<div class="cta"><h3>Нет времени разбираться?</h3><p>Запустим и будем вести кампанию за вас.</p>'+link(D.contacts.manager, 'btn', 'Написать менеджеру →')+'</div>';
+  document.getElementById('v-tips').innerHTML = tips;
+
+  function row(id, label, min, max, step, val){
+    return '<div class="row"><label for="c-'+id+'">'+label+' <output id="o-'+id+'"></output></label>'+
+           '<input type="range" id="c-'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'"></div>';
+  }
+  function calc(){
+    var g = function(id){ return parseFloat(document.getElementById('c-'+id).value); };
+    var b = g('budget'), cpm = g('cpm'), ctr = g('ctr'), cr = g('cr');
+    document.getElementById('o-budget').textContent = fmt(b)+' '+CUR;
+    document.getElementById('o-cpm').textContent = fmt(cpm)+' '+CUR;
+    document.getElementById('o-ctr').textContent = ctr.toFixed(1).replace('.', ',')+'%';
+    document.getElementById('o-cr').textContent = cr+'%';
+    var imp = b / cpm * 1000, clk = imp * ctr / 100, sub = clk * cr / 100;
+    document.getElementById('r-imp').textContent = fmt(imp);
+    document.getElementById('r-clk').textContent = fmt(clk);
+    document.getElementById('r-sub').textContent = fmt(sub);
+    document.getElementById('r-cpc').textContent = (clk ? (b/clk).toFixed(1).replace('.', ',') : '—')+' '+CUR;
+    document.getElementById('r-cpf').textContent = (sub ? fmt(b/sub) : '—')+' '+CUR;
+  }
+  document.getElementById('v-tips').addEventListener('input', calc);
+  calc();
+
+  document.getElementById('foot').textContent = D.brand.footer;
+
+  /* ---------- Вкладки ---------- */
+  function go(tab){
+    document.querySelectorAll('.view').forEach(function(v){ v.classList.toggle('on', v.id === 'v-'+tab); });
+    document.querySelectorAll('.tab').forEach(function(t){ t.classList.toggle('on', t.getAttribute('data-tab') === tab); });
+    window.scrollTo(0, 0);
+    haptic();
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target.closest('[data-tab],[data-go]');
+    if (t) { go(t.getAttribute('data-tab') || t.getAttribute('data-go')); return; }
+    var ch = e.target.closest('[data-niche]');
+    if (ch) { curNiche = ch.getAttribute('data-niche'); renderCases(); haptic(); return; }
+    var cs = e.target.closest('[data-case]');
+    if (cs) { openCase(+cs.getAttribute('data-case')); }
+  });
+
+  /* ---------- Шторка кейса ---------- */
+  var root = document.getElementById('sheetRoot');
+  function openCase(i){
+    var c = D.cases[i];
+    var s = '<div class="grab"></div><button class="x" id="sheetX" aria-label="Закрыть">×</button><div style="display:flex;gap:8px;align-items:center;padding-right:44px"><span class="niche">'+esc(c.niche)+'</span>'+(c.demo?'<span class="demo">пример</span>':'')+'</div>';
+    s += '<h3>'+esc(c.title)+'</h3><div class="metrics">'+c.metrics.map(function(m){return '<div class="metric"><b>'+esc(m.value)+'</b><small>'+esc(m.label)+'</small></div>';}).join('')+'</div>';
+    s += '<div class="blk"><h4>Задача</h4><p>'+esc(c.task)+'</p></div>';
+    s += '<div class="blk"><h4>Что сделали</h4><p>'+esc(c.solution)+'</p></div>';
+    s += '<div class="blk"><h4>Результат</h4><p>'+esc(c.result)+'</p></div>';
+    s += link(D.contacts.manager, 'btn', 'Хочу такой же результат →');
+    if (c.url) s += link(c.url, 'btn ghost', 'Полный разбор в канале');
+    document.getElementById('sheetIn').innerHTML = s;
+    document.getElementById('sheet').scrollTop = 0;
+    root.classList.add('open');
+    try { tg && tg.BackButton && tg.BackButton.show(); } catch(e){}
+    haptic();
+  }
+  function closeCase(){
+    root.classList.remove('open');
+    try { tg && tg.BackButton && tg.BackButton.hide(); } catch(e){}
+  }
+  document.getElementById('sheetBg').addEventListener('click', closeCase);
+  document.getElementById('sheet').addEventListener('click', function(e){ if (e.target.id === 'sheetX') closeCase(); });
+  try { tg && tg.BackButton && tg.BackButton.onClick(closeCase); } catch(e){}
+})();
+</script>
+</body>
+</html>
